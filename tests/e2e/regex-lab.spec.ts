@@ -282,7 +282,7 @@ test('inspects PCRE2 compiled ranges and Python parser instructions under hostin
   page,
 }) => {
   test.setTimeout(100_000);
-  await useHostingCsp(context, baseURL!);
+  await checkHostingCsp(context, baseURL!);
   await page.goto('/regex/lab/');
   await page.getByLabel('Live', { exact: true }).uncheck();
   const runtime = page.getByLabel('Runtime', { exact: true });
@@ -341,7 +341,7 @@ test('resumes a saved PCRE2 boundary after STRling-to-RegEx handoff and reload',
   baseURL,
   page,
 }) => {
-  await useHostingCsp(context, baseURL!);
+  await checkHostingCsp(context, baseURL!);
   await page.goto('/lab/');
   await page
     .getByLabel('Compiler target', { exact: true })
@@ -464,31 +464,21 @@ async function stallNextExecutionWorker(page: Page) {
   };
 }
 
-async function useHostingCsp(context: BrowserContext, baseURL: string) {
-  const config = await readFile(
-    new URL('../../netlify.toml', import.meta.url),
-    'utf8',
+async function checkHostingCsp(context: BrowserContext, baseURL: string) {
+  // Inspect the actual static response. Injecting headers would mask a
+  // missing or incompatible policy on the public Pages origin.
+  const response = await context.request.get(
+    new URL('/regex/lab/', baseURL).href,
   );
-  const csp = config.match(/Content-Security-Policy = "([^"]+)"/)?.[1];
-  expect(csp).toContain('wasm-unsafe-eval');
-  const origin = new URL(baseURL).origin;
-  if (new URL(origin).protocol === 'https:') {
-    const response = await context.request.get(origin + '/regex/lab/');
-    expect(response.headers()['content-security-policy']).toBe(csp);
-    return;
-  }
-  await context.route(
-    (url) =>
-      url.origin === origin &&
-      /^\/(?:lab\/|regex\/lab\/|_astro\/|_strling-lab\/)/.test(url.pathname),
-    async (route) => {
-      const response = await route.fetch();
-      await route.fulfill({
-        response,
-        headers: { ...response.headers(), 'Content-Security-Policy': csp! },
-      });
-    },
+  expect(response.ok()).toBe(true);
+  const html = await response.text();
+  const policy = html.match(
+    /<meta http-equiv="Content-Security-Policy" content="([^"]+)"/i,
   );
+  expect(policy?.[1]).toContain("worker-src 'self'");
+  expect(policy?.[1]).toContain("connect-src 'self'");
+  expect(policy?.[1]).toContain("'wasm-unsafe-eval'");
+  expect(policy?.index).toBeLessThan(html.indexOf('<script'));
 }
 
 test('runs native providers, inspects captures, creates tests and records PCRE2 steps', async ({
@@ -496,7 +486,7 @@ test('runs native providers, inspects captures, creates tests and records PCRE2 
   context,
   page,
 }) => {
-  await useHostingCsp(context, baseURL!);
+  await checkHostingCsp(context, baseURL!);
   await page.goto('/regex/lab/');
   await expect(status(page)).toHaveText('3 matches');
   const capture = page.getByRole('button', { name: /Group 1 · word.*alpha/ });
@@ -751,7 +741,7 @@ test('executes and traces a STRling artifact in its exact PCRE2 target', async (
   context,
   page,
 }) => {
-  await useHostingCsp(context, baseURL!);
+  await checkHostingCsp(context, baseURL!);
   await page.goto('/lab/');
   await page
     .getByLabel('Compiler target', { exact: true })
@@ -775,7 +765,7 @@ test('runs Python 3.11 text and bytes artifacts under their matching provider', 
   page,
 }) => {
   test.setTimeout(80_000);
-  await useHostingCsp(context, baseURL!);
+  await checkHostingCsp(context, baseURL!);
   await page.goto('/lab/');
   await page
     .getByLabel('Compiler target', { exact: true })
@@ -950,7 +940,7 @@ test('loads Python and the STRling compiler under the hosting CSP', async ({
   page,
 }) => {
   test.setTimeout(60_000);
-  await useHostingCsp(context, baseURL!);
+  await checkHostingCsp(context, baseURL!);
   await page.goto('/regex/lab/');
   await page.getByLabel('Live', { exact: true }).uncheck();
   await page.getByLabel('Runtime', { exact: true }).selectOption('python');
@@ -1030,7 +1020,7 @@ test('requires an approved adapter and exercises the configured canonical tools 
   context,
   page,
 }) => {
-  await useHostingCsp(context, baseURL!);
+  await checkHostingCsp(context, baseURL!);
   const requests: { url: string; body: string | null; type: string }[] = [];
   context.on('request', (request) =>
     requests.push({
@@ -1212,7 +1202,7 @@ test('rejects missing and substituted compiler tools before recovering with the 
     browserName !== 'chromium' || !compilerToolsEnabled,
     'Requires Chromium worker request interception and a configured adapter.',
   );
-  await useHostingCsp(context, baseURL!);
+  await checkHostingCsp(context, baseURL!);
   await page.goto('/lab/');
   await expect(status(page)).toContainText('Compiler succeeded');
   const original =

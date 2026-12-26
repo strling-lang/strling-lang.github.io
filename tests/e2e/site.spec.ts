@@ -152,6 +152,21 @@ test('TypeScript Preview links to post-publication release evidence', async ({
 });
 
 test.describe('routes', () => {
+  for (const end of ['start', 'end']) {
+    test(`legacy reset-match-${end} link keeps query and fragment on refresh`, async ({
+      page,
+    }) => {
+      const suffix =
+        'reset-reported-match-' + end + '/?from=guide#main-content';
+      const destination = '/regex/docs/host-operations-and-results/' + suffix;
+      await page.goto('/regex/docs/anchors-and-boundaries/' + suffix);
+      await expect(page).toHaveURL(destination);
+      expect((await page.reload())?.status()).toBe(200);
+      await expect(page).toHaveURL(destination);
+      await expect(page.locator('h1')).toHaveCount(1);
+    });
+  }
+
   for (const route of requiredRoutes) {
     test(`${route} renders static content`, async ({ page }) => {
       const response = await page.goto(route);
@@ -231,6 +246,27 @@ test.describe('routes', () => {
     ).toBeVisible();
     await search.press('Tab');
     await expect(category).toBeFocused();
+    const results = page.locator('[data-regex-feature-item]:visible');
+    const matchingCategory = await results
+      .first()
+      .getAttribute('data-category');
+    await category.selectOption(matchingCategory!);
+    await expect(results).toHaveCount(1);
+    const other = regexProjection.categories.find(
+      (item: { semanticCategoryId: string }) =>
+        item.semanticCategoryId !== matchingCategory,
+    );
+    await category.selectOption(other.semanticCategoryId);
+    await expect(results).toHaveCount(0);
+    await search.clear();
+    await expect(results).toHaveCount(
+      regexProjection.features.filter(
+        (item: { semanticCategoryId: string }) =>
+          item.semanticCategoryId === other.semanticCategoryId,
+      ).length,
+    );
+    await page.getByRole('button', { name: 'Clear', exact: true }).click();
+    await expect(results).toHaveCount(regexFeatureRoutes.length);
   });
 
   test('all canonical Regex Feature Catalog routes render exactly once', async ({

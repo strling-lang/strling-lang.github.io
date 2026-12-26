@@ -351,7 +351,12 @@ export async function labCompilerTools(
 ) {
   const path = environment.STRLING_LAB_TOOLS_CANDIDATE;
   const approved = shippingRelease(manifest);
-  if (path && (approved || environment.NETLIFY === 'true'))
+  if (
+    path &&
+    (approved ||
+      environment.GITHUB_ACTIONS === 'true' ||
+      environment.NETLIFY === 'true')
+  )
     throw new Error(
       'A private Lab compiler adapter is only allowed in isolated builds.',
     );

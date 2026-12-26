@@ -58,10 +58,14 @@ import { explainRegex } from '../../src/lib/regex-lab/structure.ts';
 
 const sealedManifest = { schemaVersion: 1, mode: 'sealed' };
 
-test('Netlify uses the explicit sealed mode and refuses a private adapter', async () => {
+test('hosted builds refuse a private adapter even in sealed mode', async () => {
   const localFile = 'local-compiler-adapter.wasm';
-  for (const context of ['production', 'deploy-preview', 'branch-deploy']) {
-    const environment = { NETLIFY: 'true', CONTEXT: context };
+  for (const environment of [
+    { GITHUB_ACTIONS: 'true' },
+    { NETLIFY: 'true', CONTEXT: 'production' },
+    { NETLIFY: 'true', CONTEXT: 'deploy-preview' },
+    { NETLIFY: 'true', CONTEXT: 'branch-deploy' },
+  ]) {
     assert.equal(
       (await labCompilerTools(environment, sealedManifest)).integration,
       undefined,
@@ -371,7 +375,7 @@ test('certified shipping rejects altered evidence and a closure with the wrong p
     const fixture = makeFixture(fault);
     await assert.rejects(
       labCompilerTools(
-        { NETLIFY: 'true' },
+        { GITHUB_ACTIONS: 'true' },
         { ...shipping, artifact },
         async (url) => {
           if (url.endsWith('/releases/tags/' + tag))

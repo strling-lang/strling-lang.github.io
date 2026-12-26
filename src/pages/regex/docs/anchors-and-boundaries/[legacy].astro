@@ -1,0 +1,40 @@
+---
+import { canonicalUrl } from '@/data/site';
+
+// GitHub Pages serves static files and cannot issue the two legacy 301s.
+export function getStaticPaths() {
+  return ['reset-reported-match-start', 'reset-reported-match-end'].map(
+    (legacy) => ({
+      params: { legacy },
+      props: {
+        destination: '/regex/docs/host-operations-and-results/' + legacy + '/',
+      },
+    }),
+  );
+}
+const { destination } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="robots" content="noindex,follow" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>RegEx feature moved | STRling</title>
+    <link rel="canonical" href={canonicalUrl(destination)} />
+    <script is:inline define:vars={{ destination }}>
+      location.replace(destination + location.search + location.hash);
+    </script>
+    <noscript>
+      <meta http-equiv="refresh" content={'0;url=' + destination} />
+    </noscript>
+  </head>
+  <body>
+    <main>
+      <h1>RegEx feature moved</h1>
+      <p><a href={destination}>Continue to the current feature reference</a></p>
+    </main>
+  </body>
+</html>

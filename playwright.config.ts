@@ -11,27 +11,31 @@ if (Boolean(cert) !== Boolean(key)) {
 }
 const tls = Boolean(cert && key);
 const preview = `${tls ? 'https' : 'http'}://127.0.0.1:${port}`;
+const live = process.env.STRLING_WEBSITE_LIVE === '1';
 const extraBrowsers = process.env.STRLING_WEBSITE_EXTRA_BROWSERS === '1';
 
 export default defineConfig({
   testDir: './tests/e2e',
   fullyParallel: true,
+  ...(live ? { workers: 2, timeout: 75_000, expect: { timeout: 12_000 } } : {}),
   forbidOnly: true,
   retries: 0,
   reporter: [['list'], ['html', { open: 'never' }]],
   use: {
-    baseURL: preview,
-    ignoreHTTPSErrors: tls,
+    baseURL: live ? 'https://strling-lang.github.io' : preview,
+    ignoreHTTPSErrors: !live && tls,
     trace: 'retain-on-failure',
   },
-  webServer: {
-    // Use the foreground API so Playwright owns the preview's lifetime.
-    command: `"${process.execPath}" tests/preview.mjs`,
-    url: preview,
-    ignoreHTTPSErrors: tls,
-    reuseExistingServer: false,
-    timeout: 120_000,
-  },
+  webServer: live
+    ? undefined
+    : {
+        // Use the foreground API so Playwright owns the preview's lifetime.
+        command: `"${process.execPath}" tests/preview.mjs`,
+        url: preview,
+        ignoreHTTPSErrors: tls,
+        reuseExistingServer: false,
+        timeout: 120_000,
+      },
   projects: [
     { name: 'desktop-chromium', use: { ...devices['Desktop Chrome'] } },
     {
@@ -42,6 +46,17 @@ export default defineConfig({
       ? [
           { name: 'desktop-firefox', use: { ...devices['Desktop Firefox'] } },
           { name: 'desktop-webkit', use: { ...devices['Desktop Safari'] } },
+          {
+            name: 'mobile-webkit',
+            use: { ...devices['iPhone 13'] },
+          },
+          {
+            name: 'mobile-firefox',
+            use: {
+              ...devices['Desktop Firefox'],
+              viewport: { width: 390, height: 844 },
+            },
+          },
         ]
       : []),
   ],

@@ -169,6 +169,27 @@ async function verifyRenderedRoutes(distDirectory, canonical) {
       )) {
         const route = `/regex/docs/${categoryEntry.name}/${featureEntry.name}/`;
         if (!expectedFeatureRoutes.has(route)) {
+          // Only the two former Netlify redirects may exist outside the
+          // canonical catalog. Require a non-indexable, working static redirect.
+          if (
+            categoryEntry.name === 'anchors-and-boundaries' &&
+            /^reset-reported-match-(start|end)$/.test(featureEntry.name)
+          ) {
+            const target = `/regex/docs/host-operations-and-results/${featureEntry.name}/`;
+            const redirect = await readFile(
+              resolve(categoryDirectory, featureEntry.name, 'index.html'),
+              'utf8',
+            );
+            if (
+              expectedFeatureRoutes.has(target) &&
+              redirect.includes('name="robots" content="noindex,follow"') &&
+              redirect.includes(
+                `http-equiv="refresh" content="0;url=${target}"`,
+              ) &&
+              redirect.includes(`href="${target}"`)
+            )
+              continue;
+          }
           addIssue(
             issues,
             'RENDERED_FEATURE_UNEXPECTED',
