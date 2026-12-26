@@ -337,7 +337,7 @@ test.describe('routes', () => {
     );
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       'href',
-      `https://strling-lang.netlify.app${route}`,
+      `https://strling-lang.github.io${route}`,
     );
     await expect(
       page.locator('section[aria-labelledby="test-concepts"] li'),
@@ -450,7 +450,7 @@ test.describe('advanced learning', () => {
     );
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       'href',
-      'https://strling-lang.netlify.app' + frontierRoute,
+      'https://strling-lang.github.io' + frontierRoute,
     );
     const downloads = page.locator('main a[download]');
     await expect(downloads).toHaveCount(8);
@@ -488,7 +488,7 @@ test.describe('advanced learning', () => {
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
         'href',
-        `https://strling-lang.netlify.app${route}`,
+        `https://strling-lang.github.io${route}`,
       );
       const breadcrumb = page.getByRole('navigation', { name: 'Breadcrumb' });
       await expect(
@@ -572,7 +572,7 @@ test.describe('metadata and discoverability', () => {
       );
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
         'href',
-        /^https:\/\/strling-lang\.netlify\.app\//,
+        /^https:\/\/strling-lang\.github\.io\//,
       );
       await expect(page.locator('link[rel="icon"]')).toHaveCount(2);
       await expect(
@@ -609,16 +609,16 @@ test.describe('metadata and discoverability', () => {
     const llms = await (await request.get('/llms-full.txt')).text();
     for (const route of [...advancedRoutes, frontierRoute]) {
       expect(sitemap).toContain(
-        `<loc>https://strling-lang.netlify.app${route}</loc>`,
+        `<loc>https://strling-lang.github.io${route}</loc>`,
       );
-      expect(llms).toContain(`https://strling-lang.netlify.app${route}`);
+      expect(llms).toContain(`https://strling-lang.github.io${route}`);
     }
     expect(sitemap).toContain('/regex/');
     expect(sitemap).toContain(sampleRegexCategory);
     expect(sitemap).toContain(sampleRegexFeature);
     for (const route of ['/lab/', '/regex/lab/']) {
       expect(sitemap).toContain(
-        '<loc>https://strling-lang.netlify.app' + route + '</loc>',
+        '<loc>https://strling-lang.github.io' + route + '</loc>',
       );
     }
     expect(sitemap).not.toContain('/lab/guide/');

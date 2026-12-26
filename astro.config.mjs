@@ -7,7 +7,7 @@ import pyodide311 from 'pyodide311/package.json' with { type: 'json' };
 import rehypeAccessibleTables from './src/utils/rehypeAccessibleTables.ts';
 import { labCompilerTools } from './scripts/lab-compiler-tools.mjs';
 
-const fallbackSite = 'https://strling-lang.netlify.app';
+const fallbackSite = 'https://strling-lang.github.io';
 const compilerTools = await labCompilerTools();
 
 /** @type {import('vite').Plugin} */
