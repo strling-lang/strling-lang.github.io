@@ -1,7 +1,7 @@
 blank_issues_enabled: false
 contact_links:
   - name: Security vulnerability
-    url: https://github.com/strling-lang/website/security/policy
+    url: https://github.com/strling-lang/strling-lang.github.io/security/policy
     about: Report website, dependency, hosting, or exposed-secret vulnerabilities privately.
   - name: STRling support and issue routing
     url: https://github.com/strling-lang/.github/blob/main/SUPPORT.md

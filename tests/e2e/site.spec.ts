@@ -161,9 +161,11 @@ test.describe('routes', () => {
       const destination = '/regex/docs/host-operations-and-results/' + suffix;
       await page.goto('/regex/docs/anchors-and-boundaries/' + suffix);
       await expect(page).toHaveURL(destination);
-      expect((await page.reload())?.status()).toBe(200);
+      await expect(page.locator('h1')).toBeVisible();
+      // Firefox exposes the server's 304 when it revalidates a cached page.
+      expect([200, 304]).toContain((await page.reload())?.status());
       await expect(page).toHaveURL(destination);
-      await expect(page.locator('h1')).toHaveCount(1);
+      await expect(page.locator('h1')).toBeVisible();
     });
   }
 

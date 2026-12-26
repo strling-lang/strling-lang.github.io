@@ -111,7 +111,7 @@ Supported consumers were exercised in the reported platform scopes. Preview
 verification covers public artifacts and associated evidence. The C++ ConanCenter
 route was explicitly deferred. The release documents the direct CMake build.
 
-The [website release-status addendum](https://strling-lang.netlify.app/project/#release-status)
+The [website release-status addendum](https://strling-lang.github.io/project/#release-status)
 records the post-publication result. Keep the certified support matrix pinned
 as historical evidence. Its introductory publication language predates release,
 and the GitHub release description predates the successful verification run.

@@ -19,7 +19,7 @@ fork for review, then merge an approved change into `main` through the normal
 repository workflow. A branch preview or local build does not establish public
 release status or deployment authority.
 
-Do not change Netlify access controls, environment variables, domain settings,
+Do not change GitHub Pages settings, environment variables, domain settings,
 or other out-of-repository deployment state as part of a code contribution
 unless that external change is explicitly authorized.
 
@@ -28,7 +28,7 @@ unless that external change is explicitly authorized.
 Use Node.js 22 and npm 10 or later:
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 

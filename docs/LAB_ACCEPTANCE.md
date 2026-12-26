@@ -1,5 +1,10 @@
 # STRling Lab and RegEx Lab acceptance
 
+Current deployments use [GitHub Pages](../README.md#publishing-and-verifying-github-pages).
+The Netlify deployment IDs, URLs and procedures below are historical records.
+Use the live [STRling Lab](https://strling-lang.github.io/lab/) and
+[RegEx Lab](https://strling-lang.github.io/regex/lab/).
+
 ## Complete session files
 
 Save revision and Download session now capture the full current session.

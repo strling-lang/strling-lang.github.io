@@ -5,7 +5,7 @@
 Do not open a public issue for a suspected vulnerability, exposed secret,
 private deployment detail, or incident that could put visitors or
 infrastructure at risk. Use a private
-[GitHub Security Advisory](https://github.com/strling-lang/website/security/advisories/new)
+[GitHub Security Advisory](https://github.com/strling-lang/strling-lang.github.io/security/advisories/new)
 or email [strlinglang@gmail.com](mailto:strlinglang@gmail.com) if private
 reporting is unavailable.
 
@@ -16,8 +16,8 @@ not send live credentials or unnecessarily sensitive personal data.
 ## Supported state
 
 Security fixes target the current deployed site and maintained default branch.
-The repository currently builds a static Astro site deployed through Netlify;
-it has no application authentication, serverless functions, analytics, or
+The repository currently builds a static Astro site published on GitHub Pages.
+It has no application authentication, serverless functions, analytics, or
 backend data service. Reassess this policy if that architecture changes.
 
 ## Website threat boundaries
@@ -33,7 +33,14 @@ Security-relevant reports include:
 - vulnerabilities in browser-facing functionality or deployment
   configuration.
 
-Pre-launch visitor access is controlled in Netlify outside this repository.
-Never disclose access credentials or attempt to bypass that control in a public
-report. Website content corrections without a security impact should use the
-normal issue templates.
+The site is public. Pages enforces HTTPS and manages TLS and HTTP headers.
+Use HTTPS for remote resources. The document policy
+limits scripts, workers and network connections to the site, with inline code
+and WebAssembly execution allowed for Astro and the Labs. Images may also
+load from the organization's GitHub asset host. A meta policy cannot set
+`frame-ancestors` or govern separately served worker scripts. Pages does not
+provide the former custom X-Frame-Options, Permissions-Policy, nosniff and
+immutable cache settings. Do not assume that embedding is blocked. Reassess
+the host before adding privileged actions or handling sensitive data.
+
+Use normal issue templates for content corrections without a security impact.

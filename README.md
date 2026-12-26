@@ -16,22 +16,22 @@ evidence boundaries defined below.
 `main` is the only long-lived and deployable website branch. Short-lived
 contributor branches and forks are welcome for review; they must not be treated
 as deployment or release authority. Do not create long-lived phase, release, or
-architecture branches for website work. Netlify builds and deploys pushes to
-`main`.
+architecture branches for website work. GitHub Actions publishes the tested build
+from `main` to [GitHub Pages](https://strling-lang.github.io/).
 
 ## Prerequisites
 
-- Node.js 22 (see `.nvmrc`)
+- Node.js 22.23.5 (see `.nvmrc`)
 - npm 10 or later
 
 ## Install and run
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-Astro prints the local development URL. The production origin uses `PUBLIC_SITE_URL` when set and otherwise falls back to `https://strling-lang.netlify.app`.
+Astro prints the local development URL. The production origin uses `PUBLIC_SITE_URL` when set and otherwise falls back to `https://strling-lang.github.io`.
 
 ## Quality commands
 
@@ -88,9 +88,59 @@ when auditing a new release.
 
 Do not commit or re-host the full-resolution silver bell logo. `src/data/site.ts` references the organization-owned image directly from `strling-lang/.github` with explicit dimensions and meaningful alt text at each use. The optimized `public/favicon.ico` and `public/favicon-32x32.png` browser icons are the only local derivatives.
 
-## Netlify
+## Publishing and verifying GitHub Pages
 
-`netlify.toml` runs `npm run build`, publishes `dist`, applies security headers, and caches hashed Astro assets. There are no SPA rewrites, functions, authentication, analytics, or backend services. Pre-launch visitor access is controlled in Netlify, outside the application.
+Keep the repository public with **Settings → Pages → Source** set to
+**GitHub Actions** and HTTPS enforced. Pushing to `main` or dispatching
+[Publish GitHub Pages](.github/workflows/pages.yml) on `main` installs the
+locked dependencies, runs `npm test` and uploads only `dist/`. Only the
+deploy job receives Pages and OIDC write permissions. No deployment token,
+custom domain, Jekyll build or publishing branch is needed.
+
+A clean build needs public npm and GitHub access. The compiler adapter and
+evidence come from the immutable release pinned in
+[`scripts/lab-compiler-release.json`](scripts/lab-compiler-release.json).
+Investigate acquisition or digest failures before publishing. Never replace
+the compiler with a private candidate or omit its checks.
+
+Use `npm run preview` after a build for a local check. By default
+`npm run test:e2e` starts its own local preview. To repeat the public checks
+in a fresh shell after the deployment succeeds, use the following commands.
+
+```sh
+npx playwright install chromium firefox webkit
+STRLING_WEBSITE_LIVE=1 STRLING_WEBSITE_EXTRA_BROWSERS=1 npm run test:e2e
+```
+
+In PowerShell set `$env:STRLING_WEBSITE_LIVE = '1'` and
+`$env:STRLING_WEBSITE_EXTRA_BROWSERS = '1'` before running
+`npm run test:e2e`. Close that shell or unset the variables for local tests.
+The live suite requires valid HTTPS. It exercises the Labs, accessibility,
+navigation, filtering, redirects, metadata and error pages in isolated
+profiles. The extra projects cover desktop Firefox and WebKit, narrow Firefox
+and mobile WebKit. To recover from a bad release, revert the affected commit
+on `main`, confirm the new deployment and repeat the checks.
+
+### Hosting differences
+
+- Pages serves the root path and real directories with trailing slashes.
+  Keep `_astro/` and `_strling-lab/` intact. The two moved match-boundary
+  [routes](src/pages/regex/docs/anchors-and-boundaries/) use HTML redirects
+  with canonical destinations, a link and a no-script fallback. JavaScript
+  preserves the query and fragment. They return 200 instead of HTTP 301.
+- [BaseLayout](src/layouts/BaseLayout.astro) sets document CSP and referrer
+  policy before page scripts. Pages controls cache and response headers.
+  See the [security policy](SECURITY.md) for differences from Netlify.
+- Drafts and archives are origin-local. Use **Sessions → Download session**
+  on the originating site and **Sessions → Import session** on the destination
+  to transfer a file. Existing exported files remain usable. A settings link
+  does not carry a full session or its private sample text.
+- Track size with `du -sb dist` on Linux. Compare typical cold visits,
+  including any on-demand runtime downloads, with the
+  [Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits).
+  The migration build is about 49 MB, well below 1 GB. The monthly
+  bandwidth limit is a soft 100 GB. Full Python sessions cost more than
+  visits to static documentation.
 
 ## Contributing, security, and support
 

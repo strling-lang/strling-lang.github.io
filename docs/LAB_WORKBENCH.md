@@ -24,41 +24,17 @@ from the release source revision. The compiler validates and hashes target
 profiles through its own inspection entrypoint. Semantic Specification
 1.0-draft.1 remains a draft. [Canonical source profiles](https://github.com/strling-lang/strling/tree/d01ac3785736ad552c90f00b4ca13c0e2e5c9c62/spec/targets/profiles).
 
-## Canonical compiler tools candidate
+## Canonical compiler tools
 
-STRling 4.0.3's sealed interop interface exposes only its four registered
-operations. The separate local adapter `strling-lab-wasm 0.1.0-rc.3` uses
-`strling.lab-compiler-tools@1.0.0-rc.1` and base source
-`4e58730bbf67eaff683268e285e7084ccda5fadd`. It calls Rust implementations of
-Semantic STRling formatting, semantic conversion, semantic explanation, and
-bounded no-match evaluation. The no-match clock uses `performance.now()`
-in the worker, with the kernel retaining the 250 ms evaluator deadline and
-its deterministic work limits.
+The shipping build reads `scripts/lab-compiler-release.json` in `certified`
+mode. It uses the public RC4 adapter for formatting, semantic conversion,
+explanation and bounded no-match evaluation. Compilation continues to use
+the released 4.0.3 compiler. The older RC3 candidate is confined to isolated
+qualification work. GitHub Actions and certified builds reject local candidate
+paths. See the [acceptance report](LAB_ACCEPTANCE.md) for historical evidence.
 
-For a local qualification build, use the exact compiler candidate recorded in
-the [acceptance report](LAB_ACCEPTANCE.md) and its locked `bindings/lab-wasm`
-instructions. Supply the file path. The website build and worker verify
-SHA-256 `3da8047dbbc6402885634b4eb49475ad06cdf894c1eced13fee62b400e23cc81`
-against the checked-in pin.
-
-```powershell
-$env:STRLING_LAB_TOOLS_CANDIDATE = 'path/to/strling_lab_wasm.wasm'
-npm run build
-npm run test:e2e
-```
-
-The isolated build emits the WASM asset when the supplied file matches the
-pin. Without the file the Lab uses released 4.0.3 and the semantic toolbar
-reports canonical tools unavailable. Netlify builds refuse the private
-adapter. Astro Preview serves the static worker
-and WASM, and the development middleware serves the same opt-in asset.
-Contract-specific browser cases run when the candidate is configured.
-Consult the [acceptance report](LAB_ACCEPTANCE.md) for compiler ownership and
-publication gates.
-
-The build reads `scripts/lab-compiler-release.json`. Its current `sealed`
-mode uses the released compiler alone. To switch to `certified`, verify the
-compiler owner's signed closure and independently fetch the immutable release.
+To update the adapter, verify the compiler owner's signed closure and
+independently fetch the immutable release.
 Pin the approved adapter version, source and kernel-base commits, protocol,
 exact size and digest, closure digest, compatibility, limits, and asset URL.
 The current consumer expects a dedicated immutable GitHub release under
@@ -74,8 +50,8 @@ override in certified mode. The emitted version-and-digest path is same-origin
 and immutable. The worker independently checks its size, digest, imports,
 descriptor, operation, profile and subject binding. The 4.0.3 compiler remains
 the compilation provider and retains its own Wasm and protocol.
-The [release and rollback checklist](LAB_ACCEPTANCE.md#production-preparation-and-rollback)
-records the deployment boundary and required public verification.
+The [publishing instructions](../README.md#publishing-and-verifying-github-pages)
+cover deployment and live verification.
 
 Both Labs serve the PCRE2 license texts as same-origin static downloads.
 Git pins these files to LF and each import disables inlining, keeping the
@@ -370,7 +346,7 @@ guard still apply before the integration emits a content-addressed asset.
 
 Release acceptance verifies the canonical compiler certificate and GitHub's
 release attestation independently. A production build uses the public release
-transport, including when built outside Netlify. A review build can exercise
+transport on GitHub Actions and locally. A review build can exercise
 the same loader with the frozen local release inventory through an external
 test transport. That review only qualifies the artifacts it actually used.
 

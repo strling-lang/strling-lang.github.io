@@ -11,7 +11,7 @@ const isRegexDomain = currentPath.startsWith('/regex/');
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="/" aria-label="STRling home">
+    <a tabindex="0" class="brand" href="/" aria-label="STRling home">
       <span class="brand-mark">
         <img
           src={site.logoUrl}
@@ -27,6 +27,7 @@ const isRegexDomain = currentPath.startsWith('/regex/');
       {
         primaryNavigation.slice(0, 3).map((item) => (
           <a
+            tabindex="0"
             href={item.href}
             aria-current={isCurrent(item.href) ? 'page' : undefined}
           >
@@ -38,9 +39,10 @@ const isRegexDomain = currentPath.startsWith('/regex/');
         class="regex-nav"
         data-domain-active={isRegexDomain || undefined}
       >
-        <summary>RegEx <span aria-hidden="true">▾</span></summary>
+        <summary tabindex="0">RegEx <span aria-hidden="true">▾</span></summary>
         <div class="regex-nav-panel">
           <a
+            tabindex="0"
             href="/regex/"
             aria-current={isCurrent('/regex/') ? 'page' : undefined}
           >
@@ -49,6 +51,7 @@ const isRegexDomain = currentPath.startsWith('/regex/');
           {
             regexNavigation.map((item) => (
               <a
+                tabindex="0"
                 href={item.href}
                 aria-current={isCurrent(item.href) ? 'page' : undefined}
               >
@@ -61,6 +64,7 @@ const isRegexDomain = currentPath.startsWith('/regex/');
       {
         primaryNavigation.slice(3).map((item) => (
           <a
+            tabindex="0"
             href={item.href}
             aria-current={isCurrent(item.href) ? 'page' : undefined}
           >
@@ -68,17 +72,18 @@ const isRegexDomain = currentPath.startsWith('/regex/');
           </a>
         ))
       }
-      <a class="github-link" href={site.organizationUrl}
+      <a tabindex="0" class="github-link" href={site.organizationUrl}
         >GitHub <span aria-hidden="true">↗</span></a
       >
     </nav>
 
     <details class="mobile-nav">
-      <summary aria-label="Open site navigation">Menu</summary>
+      <summary tabindex="0" aria-label="Open site navigation">Menu</summary>
       <nav class="mobile-nav-panel" aria-label="Mobile" data-primary-nav>
         {
           primaryNavigation.slice(0, 3).map((item) => (
             <a
+              tabindex="0"
               href={item.href}
               aria-current={isCurrent(item.href) ? 'page' : undefined}
             >
@@ -91,6 +96,7 @@ const isRegexDomain = currentPath.startsWith('/regex/');
           data-domain-active={isRegexDomain || undefined}
         >
           <a
+            tabindex="0"
             class="mobile-nav-heading"
             href="/regex/"
             aria-current={isCurrent('/regex/') ? 'page' : undefined}>RegEx</a
@@ -98,6 +104,7 @@ const isRegexDomain = currentPath.startsWith('/regex/');
           {
             regexNavigation.map((item) => (
               <a
+                tabindex="0"
                 href={item.href}
                 aria-current={isCurrent(item.href) ? 'page' : undefined}
               >
@@ -109,6 +116,7 @@ const isRegexDomain = currentPath.startsWith('/regex/');
         {
           primaryNavigation.slice(3).map((item) => (
             <a
+              tabindex="0"
               href={item.href}
               aria-current={isCurrent(item.href) ? 'page' : undefined}
             >
@@ -116,7 +124,7 @@ const isRegexDomain = currentPath.startsWith('/regex/');
             </a>
           ))
         }
-        <a href={site.organizationUrl}
+        <a tabindex="0" href={site.organizationUrl}
           >GitHub <span aria-hidden="true">↗</span></a
         >
       </nav>

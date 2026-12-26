@@ -30,7 +30,7 @@ Document skipped checks and the reason.
 
 - [ ] The change does not expose credentials, private deployment state,
       unpublished content, or unintended generated `dist` output.
-- [ ] Netlify, header, redirect, dependency, and supply-chain implications were
+- [ ] GitHub Pages, header, redirect, dependency, and supply-chain implications were
       reviewed where applicable.
 - [ ] The branch or preview is not represented as deployment or release
       authority.
