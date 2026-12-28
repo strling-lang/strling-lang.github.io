@@ -64,7 +64,7 @@ verified artifact for isolated Website qualification and merged into compiler
 `main` at `d7808c59a50af3700914efabc24c7cd8ac43e109`.
 [Released compiler source](https://github.com/strling-lang/strling/tree/d01ac3785736ad552c90f00b4ca13c0e2e5c9c62)
 · [Historical rc.2 digest check](https://github.com/strling-lang/strling/actions/runs/44801504660/job/136514535893)
-· [Historical rc.2 browser evidence](https://github.com/strling-lang/website/blob/dc7317cedbfe87243a3ebd5fbc0e801d92dd2c23/docs/LAB_ACCEPTANCE.md#main-only-integration-qualification)
+· [Historical rc.2 browser evidence](https://github.com/strling-lang/strling-lang.github.io/blob/dc7317cedbfe87243a3ebd5fbc0e801d92dd2c23/docs/LAB_ACCEPTANCE.md#main-only-integration-qualification)
 · [Pinned adapter qualification inputs](https://github.com/strling-lang/strling/blob/156a0b54186e1d457fd47696d9f088e2c8b23360/bindings/lab-wasm/qualification.json)
 · [Independent hosted compiler qualification](https://github.com/strling-lang/strling/actions/runs/44803798988)
 · [Compiler source admission](https://github.com/strling-lang/strling/commit/d7808c59a50af3700914efabc24c7cd8ac43e109)
@@ -731,12 +731,12 @@ coordinate for website CI to consume.
 
 Review commits and the PR title carry `[skip netlify]`. A source-only merge
 must put `[skip netlify]` in the actual merge commit message as well.
-[Website PR #2](https://github.com/strling-lang/website/pull/2) merged the
+[Website PR #2](https://github.com/strling-lang/strling-lang.github.io/pull/2) merged the
 candidate into `main` at `9d720d09cfbc5b5e1747c2fedeee3ae4b94a4900`. The
 remote tree matched reviewed source, strict Git integrity passed, and
 Netlify still reported the preceding published deployment after the merge.
 The final packaging and cancellation fixes and their acceptance evidence
-follow through the same source-only workflow. [Website PR #3](https://github.com/strling-lang/website/pull/3).
+follow through the same source-only workflow. [Website PR #3](https://github.com/strling-lang/strling-lang.github.io/pull/3).
 The next unmarked push can include all skipped changes and requires
 separate release approval.
 The build refuses the private adapter on Netlify. Ordinary builds remain
@@ -810,7 +810,7 @@ website builds resolve the public coordinate.
 
 | Identity                                     | Verified value                                                                                                                                                               |
 | -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Website PR                                   | [strling-lang/website #6](https://github.com/strling-lang/website/pull/6)                                                                                                    |
+| Website PR                                   | [strling-lang/strling-lang.github.io #6](https://github.com/strling-lang/strling-lang.github.io/pull/6)                                                                                                    |
 | Deployed website commit                      | `a969464b8cfebaad3614753e013e57e49b579d14`                                                                                                                                   |
 | Accepted source tree                         | `4b98cc28a6adaddb478ae0c0f7d00da61f911568`                                                                                                                                   |
 | Netlify deploy                               | [6b045c6cfb1e19ee5226192a](https://app.netlify.com/projects/strling-lang/deploys/6b045c6cfb1e19ee5226192a), ready, production, main                                          |
@@ -852,5 +852,7 @@ to each checked HTML response. Removing exactly that annotation gives the
 accepted HTML bytes. No application script or binary normalization was needed.
 The interactive observations apply to the tested browser and inputs.
 
-[STRling Lab](https://strling-lang.netlify.app/lab/) ·
-[RegEx Lab](https://strling-lang.netlify.app/regex/lab/)
+Current GitHub Pages entry points (the observations above concern the historical Netlify deployment)
+
+[STRling Lab](https://strling-lang.github.io/lab/) ·
+[RegEx Lab](https://strling-lang.github.io/regex/lab/)

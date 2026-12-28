@@ -19,7 +19,7 @@ jobs:
       - name: Check out website
         uses: actions/checkout@v4
         with:
-          path: website
+          path: strling-lang.github.io
 
       - name: Check out current Regex Conformance default branch
         uses: actions/checkout@v4
@@ -30,18 +30,18 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version-file: website/.nvmrc
+          node-version-file: strling-lang.github.io/.nvmrc
           cache: npm
-          cache-dependency-path: website/package-lock.json
+          cache-dependency-path: strling-lang.github.io/package-lock.json
 
       - name: Install website dependencies
         run: npm ci
-        working-directory: website
+        working-directory: strling-lang.github.io
 
       - name: Check reviewed documentation against canonical semantics
         run: npm run check:regex-docs -- --canonical-root ../regex-conformance
-        working-directory: website
+        working-directory: strling-lang.github.io
 
       - name: Run the ordinary website validation pipeline
         run: npm test
-        working-directory: website
+        working-directory: strling-lang.github.io
