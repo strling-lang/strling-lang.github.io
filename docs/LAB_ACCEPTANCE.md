@@ -810,7 +810,7 @@ website builds resolve the public coordinate.
 
 | Identity                                     | Verified value                                                                                                                                                               |
 | -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Website PR                                   | [strling-lang/strling-lang.github.io #6](https://github.com/strling-lang/strling-lang.github.io/pull/6)                                                                                                    |
+| Website PR                                   | [strling-lang/strling-lang.github.io #6](https://github.com/strling-lang/strling-lang.github.io/pull/6)                                                                      |
 | Deployed website commit                      | `a969464b8cfebaad3614753e013e57e49b579d14`                                                                                                                                   |
 | Accepted source tree                         | `4b98cc28a6adaddb478ae0c0f7d00da61f911568`                                                                                                                                   |
 | Netlify deploy                               | [6b045c6cfb1e19ee5226192a](https://app.netlify.com/projects/strling-lang/deploys/6b045c6cfb1e19ee5226192a), ready, production, main                                          |
