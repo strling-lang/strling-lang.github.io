@@ -26,6 +26,14 @@ from `main` to [GitHub Pages](https://strling-lang.github.io/).
 
 ## Install and run
 
+Clone the site alongside any local `regex-conformance`, `strling` or
+`research-intelligence` checkouts so their relative paths resolve.
+
+```bash
+git clone https://github.com/strling-lang/strling-lang.github.io.git
+cd strling-lang.github.io
+```
+
 ```bash
 npm ci
 npm run dev
