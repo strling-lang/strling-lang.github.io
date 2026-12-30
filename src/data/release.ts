@@ -1,15 +1,15 @@
 export const fourthEdition = {
   name: 'Fourth Edition',
-  version: '4.0.3',
-  releaseDate: '2026-11-19',
-  productSource: 'd01ac3785736ad552c90f00b4ca13c0e2e5c9c62',
-  certificationClosure: 'eba5dad3de3fa620eb1ea13e0514d02f4b23e288',
+  version: '4.0.4',
+  releaseDate: '2026-12-30',
+  productSource: '67d5f6ad079ce58dabd39ded07097365b1fbcdc5',
+  certificationClosure: '2a8e699cbd3528b61093363e28b18dcfc868b2ef',
   publicationRun:
-    'https://github.com/strling-lang/strling/actions/runs/44567784868/attempts/2',
+    'https://github.com/strling-lang/strling/actions/runs/52781036263/attempts/2',
   verifiedRoutes: 16,
   verifiedObligations: 232,
   verificationRun:
-    'https://github.com/strling-lang/strling/actions/runs/44580786117/attempts/1',
+    'https://github.com/strling-lang/strling/actions/runs/52798312094/attempts/1',
 } as const;
 
 export const productRepository = 'https://github.com/strling-lang/strling';

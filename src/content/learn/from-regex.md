@@ -16,7 +16,7 @@ related:
   ['/docs/composition/', '/docs/groups-and-captures/', '/docs/lookarounds/']
 ---
 
-The examples use the [TypeScript 4.0.3 Preview adapter](/packages/typescript/). Start with the [Core concepts setup](/docs/core-concepts/#run-the-examples).
+The examples use the [TypeScript 4.0.4 Preview adapter](/packages/typescript/). Start with the [Core concepts setup](/docs/core-concepts/#run-the-examples).
 
 ## Translate intent before syntax
 

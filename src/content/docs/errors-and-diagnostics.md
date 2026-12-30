@@ -21,7 +21,7 @@ Host-side argument errors and adapter loading, ABI, or transport errors can occu
 
 ## Use structured results
 
-Inspect the outcome, diagnostic codes, stages, and any applicable source spans. Diagnostic identifiers depend on the contract and route. For example, the Semantic STRling dialect uses `STRL-DSL-*` identities. Its source spans are half-open UTF-8 byte ranges. The [canonical contract suite](https://github.com/strling-lang/strling/tree/d01ac3785736ad552c90f00b4ca13c0e2e5c9c62/spec/contracts/1.0) defines diagnostic data, and each frontend's contract defines its own source failures. Use structured fields instead of parsing human-readable messages.
+Inspect the outcome, diagnostic codes, stages, and any applicable source spans. Diagnostic identifiers depend on the contract and route. For example, the Semantic STRling dialect uses `STRL-DSL-*` identities. Its source spans are half-open UTF-8 byte ranges. The [canonical contract suite](https://github.com/strling-lang/strling/tree/67d5f6ad079ce58dabd39ded07097365b1fbcdc5/spec/contracts/1.0) defines diagnostic data, and each frontend's contract defines its own source failures. Use structured fields instead of parsing human-readable messages.
 
 ## Investigate a mismatch
 

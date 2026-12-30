@@ -14,7 +14,7 @@ keywords:
 related: ['/docs/character-sets/', '/docs/quantifiers/', '/docs/compatibility/']
 ---
 
-The examples on this page use the [TypeScript 4.0.3 Preview adapter](/packages/typescript/). Run each fragment with the [Core concepts setup](/docs/core-concepts/#run-the-examples).
+The examples on this page use the [TypeScript 4.0.4 Preview adapter](/packages/typescript/). Run each fragment with the [Core concepts setup](/docs/core-concepts/#run-the-examples).
 
 ## Specify the alphabet
 
@@ -29,4 +29,4 @@ console.log(byte.test('AＦ')); // false
 
 ## Registry-backed helpers
 
-The canonical Essential-5 registry defines narrowly scoped helpers for email, URL, UUID, IP, and date-time shapes, with documented variants. The 4.0.3 TypeScript facade exposes these as `email`, `url`, `uuid`, `ip`, and `dateTime`. They record a governed helper identity and parameters using Simply 1.1. The Rust compiler constructs the canonical pattern. A helper declared as a lexical shape does not establish calendar validity, address reachability, or application policy compliance. Check the [versioned registry](https://github.com/strling-lang/strling/tree/d01ac3785736ad552c90f00b4ca13c0e2e5c9c62/spec/stdlib/registry).
+The canonical Essential-5 registry defines narrowly scoped helpers for email, URL, UUID, IP, and date-time shapes, with documented variants. The 4.0.4 TypeScript facade exposes these as `email`, `url`, `uuid`, `ip`, and `dateTime`. They record a governed helper identity and parameters using Simply 1.1. The Rust compiler constructs the canonical pattern. A helper declared as a lexical shape does not establish calendar validity, address reachability, or application policy compliance. Check the [versioned registry](https://github.com/strling-lang/strling/tree/67d5f6ad079ce58dabd39ded07097365b1fbcdc5/spec/stdlib/registry).

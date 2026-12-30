@@ -21,7 +21,7 @@ Host-language adapters record operations or carry requests to the shared compile
 - **Regex compatibility** imports the versioned regex-shaped `strling.regex-compat@1.0.0` dialect. Input spelling alone does not select a target.
 - **Simply** is a host-language construction frontend. The TypeScript facade records operations using `strling.simply-builder@1.1.0`. Protocol 1.1 retains 1.0 and adds the registry-backed `stdlib_helper` operation. Host method names are distinct from protocol operation names.
 
-These contracts have authority within their declared scopes. The broader STRling Semantic Specification 1.0 remains an unratified draft. The compiler release, source dialects, builder protocol, serialization and interoperability contracts, target-profile revisions, and engine versions each have their own version identities. See the [pinned specification hub](https://github.com/strling-lang/strling/blob/d01ac3785736ad552c90f00b4ca13c0e2e5c9c62/spec/README.md).
+These contracts have authority within their declared scopes. The broader STRling Semantic Specification 1.0 remains an unratified draft. The compiler release, source dialects, builder protocol, serialization and interoperability contracts, target-profile revisions, and engine versions each have their own version identities. See the [pinned specification hub](https://github.com/strling-lang/strling/blob/67d5f6ad079ce58dabd39ded07097365b1fbcdc5/spec/README.md).
 
 ## Run the examples
 
@@ -53,7 +53,7 @@ case sensitive;
 pattern text "hello";
 ```
 
-The [TypeScript binding's source example](https://github.com/strling-lang/strling/blob/d01ac3785736ad552c90f00b4ca13c0e2e5c9c62/bindings/typescript/README.md#node-use) shows how to submit it with `sourceCompileRequest`. The [dialect contract](https://github.com/strling-lang/strling/tree/d01ac3785736ad552c90f00b4ca13c0e2e5c9c62/spec/frontends/semantic/1.0) defines strings, comments, escape sequences, and source diagnostics.
+The [TypeScript binding's source example](https://github.com/strling-lang/strling/blob/67d5f6ad079ce58dabd39ded07097365b1fbcdc5/bindings/typescript/README.md#node-use) shows how to submit it with `sourceCompileRequest`. The [dialect contract](https://github.com/strling-lang/strling/tree/67d5f6ad079ce58dabd39ded07097365b1fbcdc5/spec/frontends/semantic/1.0) defines strings, comments, escape sequences, and source diagnostics.
 
 ## What the compiler returns
 
