@@ -1,6 +1,6 @@
 # STRling website content sources
 
-Last release and distribution evidence review: 2026-11-19.
+Last release and distribution evidence review: 2026-12-30.
 
 This policy keeps public user documentation factual. Website copy may summarize observable behavior; it must not turn internal plans or incomplete code into release guarantees.
 
@@ -9,7 +9,7 @@ This policy keeps public user documentation factual. Website copy may summarize 
 Authority follows the claim; the website does not merge these domains into one
 source order.
 
-1. Follow the [upstream authority hierarchy](https://github.com/strling-lang/strling/blob/d01ac3785736ad552c90f00b4ca13c0e2e5c9c62/governance/authority.md).
+1. Follow the [upstream authority hierarchy](https://github.com/strling-lang/strling/blob/67d5f6ad079ce58dabd39ded07097365b1fbcdc5/governance/authority.md).
    The Semantic Specification 1.0 remains a draft. Normative versioned contracts
    govern their declared scopes. The certified source and shipping artifacts
    establish implementation behavior. Historical tests and generated examples
@@ -95,17 +95,17 @@ on Node 22 with its bundled canonical WebAssembly compiler. The package
 declares Node `>=22 <23`. Website lesson tests exercise that setup. The upstream
 release evidence leaves Node 22 unexecuted, records a Node 24 observation
 outside that range, and records browser WebAssembly at Preview tier. The examples use the
-[ECMAScript 2024 profile](https://github.com/strling-lang/strling/blob/d01ac3785736ad552c90f00b4ca13c0e2e5c9c62/spec/targets/profiles/ecmascript-2024.json)
-and [profile reference](https://github.com/strling-lang/strling/blob/d01ac3785736ad552c90f00b4ca13c0e2e5c9c62/spec/contracts/1.0/examples/compile-request/equivalence-explanation.json)
+[ECMAScript 2024 profile](https://github.com/strling-lang/strling/blob/67d5f6ad079ce58dabd39ded07097365b1fbcdc5/spec/targets/profiles/ecmascript-2024.json)
+and [profile reference](https://github.com/strling-lang/strling/blob/67d5f6ad079ce58dabd39ded07097365b1fbcdc5/spec/contracts/1.0/examples/compile-request/equivalence-explanation.json)
 from the same canonical revision. `tests/unit/pattern-engineering.test.mjs`
 runs the lesson fixtures against the compiler's emitted artifact. The results
 cover that exact target and runtime.
 
 ## Fourth Edition
 
-The [official release](https://github.com/strling-lang/strling/releases/tag/v4.0.3)
+The [official release](https://github.com/strling-lang/strling/releases/tag/v4.0.4)
 identifies the certified source and links the publication receipts. The
-[independent verification run](https://github.com/strling-lang/strling/actions/runs/44580786117/attempts/1)
+[independent verification run](https://github.com/strling-lang/strling/actions/runs/52798312094/attempts/1)
 verified 232 obligations across the 16 routes authorized for initial publication.
 Supported consumers were exercised in the reported platform scopes. Preview
 verification covers public artifacts and associated evidence. The C++ ConanCenter
@@ -113,8 +113,7 @@ route was explicitly deferred. The release documents the direct CMake build.
 
 The [website release-status addendum](https://strling-lang.github.io/project/#release-status)
 records the post-publication result. Keep the certified support matrix pinned
-as historical evidence. Its introductory publication language predates release,
-and the GitHub release description predates the successful verification run.
+as historical evidence. Its introductory publication language predates release.
 Use the addendum and verification run when citing current publication status.
 
 To synchronize after a release:

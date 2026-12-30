@@ -19,7 +19,7 @@ related:
   ]
 ---
 
-The examples on this page use the [TypeScript 4.0.3 Preview adapter](/packages/typescript/). Run each fragment with the [Core concepts setup](/docs/core-concepts/#run-the-examples).
+The examples on this page use the [TypeScript 4.0.4 Preview adapter](/packages/typescript/). Run each fragment with the [Core concepts setup](/docs/core-concepts/#run-the-examples).
 
 ## Host strings, source literals, and target escaping
 

@@ -19,7 +19,7 @@ related: ['/docs/lookarounds/', '/docs/anchors-and-boundaries/', '/packages/']
 
 An authoring binding, a compiler target profile, and an executing RegEx engine are separate choices. A versioned target profile records specific capability and lowering facts. An unlisted feature does not inherit support by analogy. Compilation can reject a request when a semantic requirement cannot be preserved for the selected profile.
 
-The Fourth Edition source includes profiles for ECMAScript 2024, PCRE2 10.42 and 10.43, and Python `re` 3.11 in Unicode-string and bytes modes. These are distinct profiles. See the [pinned profile data](https://github.com/strling-lang/strling/tree/d01ac3785736ad552c90f00b4ca13c0e2e5c9c62/spec/targets/profiles) and the historical support matrix linked from [release and verification status](/project/#release-status) for governed evidence and scope.
+The Fourth Edition source includes profiles for ECMAScript 2024, PCRE2 10.42 and 10.43, and Python `re` 3.11 in Unicode-string and bytes modes. These are distinct profiles. See the [pinned profile data](https://github.com/strling-lang/strling/tree/67d5f6ad079ce58dabd39ded07097365b1fbcdc5/spec/targets/profiles) and the historical support matrix linked from [release and verification status](/project/#release-status) for governed evidence and scope.
 
 ## Practical portability workflow
 
